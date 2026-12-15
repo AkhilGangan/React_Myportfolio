@@ -1,14 +1,207 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+/* Dark mode is driven by a `.dark` class on <html> (set before paint in index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------- Semantic colour tokens ---------- */
+:root {
+  --bg: #f8f7f3;
+  --surface: #ffffff;
+  --surface-2: #f1efe9;
+  --border: #e5e2da;
+  --border-strong: #d4d0c5;
+  --fg: #16151b;
+  --fg-muted: #57545f;
+  --fg-subtle: #8a8693;
+  --accent: #5b4cf0;
+  --accent-strong: #4535d6;
+  --accent-contrast: #ffffff;
+  --coral: #e2506b;
+  --glow: rgba(91, 76, 240, 0.16);
+  color-scheme: light;
+}
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+.dark {
+  --bg: #0c0b11;
+  --surface: #14131b;
+  --surface-2: #1b1a24;
+  --border: #272532;
+  --border-strong: #363343;
+  --fg: #f2f0f9;
+  --fg-muted: #aaa6ba;
+  --fg-subtle: #75718a;
+  --accent: #9b8cff;
+  --accent-strong: #b5aaff;
+  --accent-contrast: #0c0b11;
+  --coral: #ff7d92;
+  --glow: rgba(155, 140, 255, 0.14);
+  color-scheme: dark;
+}
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-coral: var(--coral);
+}
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.45s ease both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/* ---------- Base ---------- */
 @layer base {
   html {
-    font-family: 'Raleway', sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 25%, transparent);
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    @apply rounded-md outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+/* ---------- Reusable utilities ---------- */
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility panel {
+  @apply rounded-2xl border border-line bg-surface;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.35s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+@utility panel-hover {
+  &:hover {
+    @apply -translate-y-1 border-line-strong;
+    box-shadow: 0 22px 50px -28px var(--glow), 0 2px 6px -4px rgba(0, 0, 0, 0.08);
+  }
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-medium text-muted;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply btn bg-fg text-bg hover:bg-accent hover:text-accent-contrast;
+}
+
+@utility btn-outline {
+  @apply btn border border-line-strong text-fg hover:border-accent hover:text-accent;
+}
+
+@utility field {
+  @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-fg placeholder:text-subtle transition focus:border-accent focus:outline-none;
+
+  &:focus {
+    box-shadow: 0 0 0 4px var(--glow);
+  }
+}
+
+@utility text-gradient {
+  @apply bg-linear-to-r from-accent via-[#8b5cf6] to-coral bg-clip-text text-transparent;
+}
+
+/* ---------- Decorative backgrounds ---------- */
+.bg-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--fg) 14%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, black 20%, transparent 75%);
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
