@@ -154,12 +154,12 @@ export default function Contact() {
 
               <p role="status" aria-live="polite" className="text-sm">
                 {status === "success" && (
-                  <span className="flex items-center gap-2 text-accent">
+                  <span className="flex items-center gap-2 text-accent-ink">
                     <LuCircleCheck aria-hidden="true" /> Thanks! Your message has been sent.
                   </span>
                 )}
                 {status === "error" && (
-                  <span className="flex items-center gap-2 text-coral">
+                  <span className="flex items-center gap-2 text-danger">
                     <LuCircleAlert aria-hidden="true" /> Something went wrong — please email me directly.
                   </span>
                 )}

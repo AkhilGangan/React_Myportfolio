@@ -88,7 +88,7 @@ export const heroBadges = [
 export const stats = [
   { value: "~3 yrs", label: "Professional experience" },
   { value: "100+", label: "Pharma marketing activities delivered" },
-  { value: "9.5", label: "M.Sc. Computer Science CGPA" },
+  { value: "9.33", label: "M.Sc. Computer Science CGPA" },
 ];
 
 export const about = {
@@ -339,7 +339,7 @@ export const education = [
     degree: "M.Sc. Computer Science",
     institution: "University of Mumbai",
     period: "2022 — 2024",
-    cgpa: "9.5",
+    cgpa: "9.33",
   },
   {
     degree: "B.Sc. Computer Science",

@@ -38,7 +38,7 @@ function TimelineEntry({ entry, isLast }) {
           <header className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h3 className="text-xl font-semibold tracking-tight text-fg">{title}</h3>
-              <p className="mt-1 font-medium text-accent">{org}</p>
+              <p className="mt-1 font-medium text-accent-ink">{org}</p>
             </div>
             {location && (
               <span className="flex items-center gap-1.5 text-xs text-subtle sm:pt-1.5">

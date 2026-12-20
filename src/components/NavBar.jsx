@@ -110,7 +110,7 @@ export default function NavBar() {
                 onClick={closeMenu}
                 tabIndex={open ? 0 : -1}
                 className={`flex items-baseline justify-between border-b border-line py-5 text-3xl font-semibold tracking-tight ${
-                  active === id ? "text-accent" : "text-fg"
+                  active === id ? "text-accent-ink" : "text-fg"
                 }`}
               >
                 {label}

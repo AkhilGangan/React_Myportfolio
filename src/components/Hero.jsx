@@ -20,6 +20,11 @@ export default function Hero() {
         style={{ background: "radial-gradient(circle, var(--glow), transparent 65%)" }}
         aria-hidden="true"
       />
+      <div
+        className="pointer-events-none absolute top-1/3 left-[-12%] h-[380px] w-[380px] rounded-full opacity-60 blur-3xl"
+        style={{ background: "radial-gradient(circle, var(--glow-cyan), transparent 65%)" }}
+        aria-hidden="true"
+      />
 
       <div className="container-page relative grid items-center gap-16 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
         <div>
@@ -78,7 +83,7 @@ export default function Hero() {
           <div className="relative">
             <div
               className="absolute -inset-5 rounded-[2.5rem] opacity-60 blur-2xl"
-              style={{ background: "linear-gradient(135deg, var(--accent), transparent 45%, var(--coral))" }}
+              style={{ background: "linear-gradient(135deg, var(--accent), transparent 45%, var(--cyan))" }}
               aria-hidden="true"
             />
             <div className="relative rounded-[2rem] border border-line bg-surface p-2.5 shadow-xl shadow-black/5">

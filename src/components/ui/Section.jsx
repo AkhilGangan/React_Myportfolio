@@ -11,7 +11,7 @@ export default function Section({ id, index, eyebrow, title, accent, description
         <Reveal as="header" className="mb-12 flex flex-col gap-6 sm:mb-16 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-subtle">
-              <span className="text-accent">{index}</span>
+              <span className="text-accent-ink">{index}</span>
               <span className="h-px w-10 bg-line-strong" aria-hidden="true" />
               {eyebrow}
             </p>

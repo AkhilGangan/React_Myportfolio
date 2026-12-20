@@ -7,9 +7,9 @@ import Section from "./ui/Section";
 import TagList from "./ui/TagList";
 
 const typeStyles = {
-  Professional: "bg-accent text-accent-contrast",
+  Professional: "bg-accent-strong text-accent-contrast",
   Personal: "border border-line bg-surface-2 text-muted",
-  Academic: "border border-coral/40 bg-coral/10 text-coral",
+  Academic: "border border-cyan-ink/40 bg-cyan/10 text-cyan-ink",
 };
 
 function TypeBadge({ type }) {
@@ -33,7 +33,7 @@ function RepoLink({ title, repo }) {
       target="_blank"
       rel="noreferrer"
       aria-label={`${title} — source on GitHub`}
-      className="group/link flex items-center gap-1.5 text-sm font-medium text-fg transition hover:text-accent"
+      className="group/link flex items-center gap-1.5 text-sm font-medium text-fg transition hover:text-accent-ink"
     >
       <FaGithub size={15} aria-hidden="true" />
       Code
@@ -56,7 +56,7 @@ function FeaturedCard({ project, index }) {
         className="relative flex min-h-44 items-center justify-center overflow-hidden border-b border-line md:min-h-full md:border-r md:border-b-0"
         style={{
           background:
-            "linear-gradient(135deg, color-mix(in oklab, var(--accent) 12%, var(--surface-2)), var(--surface-2) 55%, color-mix(in oklab, var(--coral) 10%, var(--surface-2)))",
+            "linear-gradient(135deg, color-mix(in oklab, var(--accent) 12%, var(--surface-2)), var(--surface-2) 55%, color-mix(in oklab, var(--cyan) 14%, var(--surface-2)))",
         }}
       >
         <div className="bg-dots absolute inset-0 opacity-70" aria-hidden="true" />

@@ -31,7 +31,7 @@ export default function Footer() {
           <a
             href="#home"
             aria-label="Back to top"
-            className="ml-2 grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+            className="ml-2 grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition hover:-translate-y-0.5 hover:border-accent hover:text-accent-ink"
           >
             <LuArrowUp size={17} />
           </a>
