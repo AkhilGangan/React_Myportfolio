@@ -12,7 +12,7 @@ function CredentialRow({ title, issuer, date, note, file, icon: Icon }) {
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="font-medium text-fg">{title}</span>
           {note && (
-            <span className="rounded-full bg-accent/10 px-2 py-px font-mono text-[10px] uppercase tracking-wider text-accent">
+            <span className="rounded-full bg-accent/10 px-2 py-px font-mono text-[10px] uppercase tracking-wider text-accent-ink">
               {note}
             </span>
           )}
