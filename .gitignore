@@ -17,3 +17,6 @@ yarn-error.log*
 # misc
 .DS_Store
 *.local
+
+# personal résumé files — kept locally, never committed or served
+src/assets/*.pdf
