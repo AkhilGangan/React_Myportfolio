@@ -1,6 +1,6 @@
 /**
  * All portfolio content lives here so the components stay presentational.
- * Sources: the two resumes in src/assets, public GitHub repositories, the
+ * Sources: Akhil's resumes, public GitHub repositories, the
  * certificates in public/certificates and details provided by Akhil.
  */
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
@@ -59,6 +59,7 @@ export const profile = {
   email: "akhilg7162@gmail.com",
   github: "https://github.com/AkhilGangan",
   linkedin: "https://www.linkedin.com/in/akhil-gangan/",
+  company: "GoPrime Networks",
   intro:
     "I'm a Full Stack AI Developer with about three years of experience at GoPrime Networks — building Angular, React and Next.js frontends, NestJS and FastAPI services, and GPU-backed video processing APIs. My academic background is in deep learning, computer vision and NLP.",
 };
@@ -69,20 +70,62 @@ export const socialLinks = [
   { label: "Email", href: `mailto:${profile.email}`, icon: LuMail },
 ];
 
+/** Order follows what reviewers look for first: shipped work, then context. */
 export const navLinks = [
+  { id: "projects", label: "Work" },
+  { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ];
 
-/** Small tech badges floating around the hero portrait. */
-export const heroBadges = [
-  { label: "FastAPI", icon: SiFastapi },
-  { label: "NestJS", icon: SiNestjs },
-  { label: "PyTorch", icon: SiPytorch },
+/**
+ * The interactive terminal in the hero. Each tab "runs" a command and prints
+ * a JSON-style answer built only from facts elsewhere in this file.
+ */
+export const consoleTabs = [
+  {
+    id: "whoami",
+    command: "whoami",
+    output: {
+      name: "Akhil Gangan",
+      role: "Full Stack AI Developer",
+      now: "Full Stack Developer @ GoPrime Networks",
+      experience: "~3 yrs",
+      location: "Mumbai, India",
+    },
+  },
+  {
+    id: "stack",
+    command: "stack --top",
+    output: {
+      frontend: ["Angular", "React", "Next.js"],
+      backend: ["NestJS", "FastAPI", "Node.js"],
+      ai_ml: ["PyTorch", "TensorFlow", "CV", "NLP"],
+      data: ["MongoDB", "PostgreSQL", "MySQL"],
+    },
+  },
+  {
+    id: "shipped",
+    command: "ls ./shipped",
+    output: {
+      gpu_video_apis: 3,
+      pharma_activities: "100+",
+      deploy: "Linux · Uvicorn · systemd",
+      security: "Auth · RBAC · cron jobs",
+    },
+  },
+  {
+    id: "education",
+    command: "cat education.json",
+    output: {
+      msc_cs_cgpa: 9.33,
+      bsc_cs_cgpa: 9.38,
+      university: "University of Mumbai",
+      focus: ["Deep learning", "CV", "NLP"],
+    },
+  },
 ];
 
 export const stats = [
@@ -256,6 +299,11 @@ export const featuredProjects = [
     description:
       "Three GPU-backed FastAPI endpoints for green-screen background replacement, split-screen video generation and video concatenation. Runs on Linux under Uvicorn and systemd with automatic restarts and log monitoring.",
     stack: ["Python", "FastAPI", "GPU", "Uvicorn", "systemd", "Linux"],
+    flow: ["Video in", "FastAPI", "GPU pipeline", "Video out"],
+    highlights: [
+      { value: "3", label: "GPU-backed endpoints" },
+      { value: "Linux", label: "Uvicorn + systemd, auto-restarts" },
+    ],
   },
   {
     title: "Pharma Marketing Activities Platform",
@@ -264,6 +312,11 @@ export const featuredProjects = [
     description:
       "Frontend workflows, backend services and data integration across 100+ pharma marketing activities — with authentication, role-based access, scheduled jobs, dynamic branding and admin interfaces.",
     stack: ["Angular", "NestJS", "MongoDB", "REST APIs"],
+    flow: ["Angular UI", "NestJS API", "Auth · RBAC", "MongoDB"],
+    highlights: [
+      { value: "100+", label: "marketing activities delivered" },
+      { value: "RBAC", label: "auth, roles & scheduled jobs" },
+    ],
   },
 ];
 

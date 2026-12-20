@@ -1,6 +1,15 @@
 import { useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { LuArrowUpRight, LuCircleAlert, LuCircleCheck, LuLoaderCircle, LuMail, LuMapPin, LuSend } from "react-icons/lu";
+import {
+  LuArrowUpRight,
+  LuCheck,
+  LuCircleAlert,
+  LuCircleCheck,
+  LuCopy,
+  LuLoaderCircle,
+  LuMapPin,
+  LuSend,
+} from "react-icons/lu";
 import { profile } from "../data/portfolio";
 import Reveal from "./ui/Reveal";
 import Section from "./ui/Section";
@@ -9,7 +18,6 @@ import Section from "./ui/Section";
 const FORM_ENDPOINT = import.meta.env.VITE_CONTACT_FORM_ENDPOINT;
 
 const channels = [
-  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: LuMail },
   { label: "LinkedIn", value: "in/akhil-gangan", href: profile.linkedin, icon: FaLinkedinIn, external: true },
   { label: "GitHub", value: "AkhilGangan", href: profile.github, icon: FaGithub, external: true },
 ];
@@ -19,9 +27,51 @@ const initialForm = { name: "", email: "", message: "" };
 function Field({ label, children }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-medium text-fg">{label}</span>
+      <span className="eyebrow mb-2 block text-fg">{label}</span>
       {children}
     </label>
+  );
+}
+
+function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
+
+  return (
+    <div className="panel overflow-hidden border-fg/80 shadow-[6px_6px_0_0_var(--shadow-hard)] dark:border-line-strong">
+      <div className="bg-accent px-6 py-6 text-on-accent sm:px-7">
+        <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase">Fastest reply</p>
+        <a
+          href={`mailto:${profile.email}`}
+          className="mt-2 block font-display text-xl font-bold tracking-tight break-all underline-offset-4 hover:underline sm:text-2xl"
+        >
+          {profile.email}
+        </a>
+      </div>
+      <div className="flex items-center justify-between gap-3 px-6 py-3 sm:px-7">
+        <span className="flex items-center gap-2 text-sm text-muted">
+          <LuMapPin size={14} aria-hidden="true" />
+          {profile.location}
+        </span>
+        <button
+          type="button"
+          onClick={copy}
+          className="flex items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 text-xs font-semibold text-fg transition hover:border-fg"
+        >
+          {copied ? <LuCheck aria-hidden="true" /> : <LuCopy aria-hidden="true" />}
+          <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -66,39 +116,36 @@ export default function Contact() {
       index="06"
       eyebrow="Contact"
       title="Let's build something"
-      accent="together."
+      accent="useful."
       description="Have a role, project or question in mind? Send a message — I'll get back to you."
-      className="bg-surface-2/50"
+      className="bg-surface-2/40"
     >
       <div className="grid gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12">
-        <Reveal>
+        <Reveal className="space-y-6">
+          <CopyEmail />
           <ul className="panel overflow-hidden">
             {channels.map(({ label, value, href, icon: Icon, external }) => (
               <li key={label} className="border-b border-line last:border-b-0">
                 <a
                   href={href}
                   {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  className="group flex items-center gap-4 px-5 py-5 transition hover:bg-surface-2 sm:px-6"
+                  className="group flex items-center gap-4 px-5 py-4 transition hover:bg-surface-2 sm:px-6"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-accent group-hover:text-accent-contrast">
-                    <Icon size={19} aria-hidden="true" />
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line-strong text-fg transition group-hover:border-fg group-hover:bg-accent group-hover:text-on-accent">
+                    <Icon size={17} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-mono text-[11px] uppercase tracking-wider text-subtle">{label}</span>
-                    <span className="block truncate font-medium text-fg">{value}</span>
+                    <span className="eyebrow block">{label}</span>
+                    <span className="block truncate font-semibold text-fg">{value}</span>
                   </span>
                   <LuArrowUpRight
-                    className="text-subtle transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                    className="text-subtle transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
                     aria-hidden="true"
                   />
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-5 flex items-center gap-2 px-1 text-sm text-muted">
-            <LuMapPin className="text-accent" aria-hidden="true" />
-            Based in {profile.location}
-          </p>
         </Reveal>
 
         <Reveal delay={100}>
@@ -131,10 +178,10 @@ export default function Contact() {
             </div>
             <Field label="Message">
               <textarea
-                className="field min-h-36 resize-y"
+                className="field min-h-40 resize-y"
                 name="message"
                 rows={6}
-                placeholder="Tell me a little about what you have in mind…"
+                placeholder="Tell me a little about the role or project…"
                 required
                 minLength={10}
                 value={form.message}
@@ -154,7 +201,7 @@ export default function Contact() {
 
               <p role="status" aria-live="polite" className="text-sm">
                 {status === "success" && (
-                  <span className="flex items-center gap-2 text-accent-ink">
+                  <span className="flex items-center gap-2 font-medium text-accent-ink">
                     <LuCircleCheck aria-hidden="true" /> Thanks! Your message has been sent.
                   </span>
                 )}
