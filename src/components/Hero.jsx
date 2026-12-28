@@ -32,7 +32,7 @@ export default function Hero() {
             <h1 className="text-[2.9rem] leading-[1.02] font-extrabold tracking-[-0.032em] text-fg sm:text-7xl lg:text-[5.1rem]">
               Full-stack products.
               <br />
-              <span className="marker">Intelligent</span> backends.
+              <span className="marker">Reliable</span> backends.
             </h1>
           </Reveal>
 

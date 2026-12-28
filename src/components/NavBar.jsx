@@ -117,7 +117,7 @@ export default function NavBar() {
             <LuSearch size={17} aria-hidden="true" />
           </button>
           <ThemeToggle />
-          <a href="#contact" className="btn-primary hidden py-2 lg:inline-flex">
+          <a href="#contact" className="btn-primary hidden py-2 whitespace-nowrap xl:inline-flex">
             Let&apos;s talk
             <LuArrowUpRight aria-hidden="true" />
           </a>
