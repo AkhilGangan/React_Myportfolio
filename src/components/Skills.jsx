@@ -46,8 +46,8 @@ function SkillGroup({ group, index }) {
       {featured && (
         <div className="mt-auto pt-8">
           <p className="border-t border-current/15 pt-5 text-sm leading-relaxed opacity-75">
-            Explored through my M.Sc. — deep learning, computer vision and NLP — alongside FastAPI services in
-            production.
+            Deep learning, computer vision and NLP, studied through my M.Sc. and certifications from NPTEL and
+            ExcelR.
           </p>
         </div>
       )}

@@ -5,20 +5,17 @@
  */
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import {
-  LuBot,
   LuBrain,
-  LuChartLine,
   LuDatabase,
+  LuFileStack,
+  LuImage,
   LuLayers,
-  LuListTodo,
   LuMail,
   LuMonitor,
-  LuScanFace,
+  LuPalette,
+  LuPresentation,
   LuServer,
-  LuShare2,
-  LuShoppingCart,
   LuVideo,
-  LuWorkflow,
   LuWrench,
 } from "react-icons/lu";
 import {
@@ -39,10 +36,13 @@ import {
   SiNextdotjs,
   SiNodedotjs,
   SiPandas,
+  SiPm2,
   SiPostgresql,
+  SiPuppeteer,
   SiPython,
   SiPytorch,
   SiReact,
+  SiRedis,
   SiRedux,
   SiScikitlearn,
   SiSonarqubeserver,
@@ -61,7 +61,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/akhil-gangan/",
   company: "GoPrime Networks",
   intro:
-    "I'm a Full Stack AI Developer with about three years of experience at GoPrime Networks — building Angular, React and Next.js frontends, NestJS and FastAPI services, and GPU-backed video processing APIs. My academic background is in deep learning, computer vision and NLP.",
+    "Full Stack Developer with about three years at GoPrime Networks, building Angular, React and Next.js frontends and NestJS, Node.js and FastAPI backends for pharma marketing platforms and client products. I pair that with an M.Sc. grounding in deep learning, computer vision and NLP.",
 };
 
 export const socialLinks = [
@@ -101,19 +101,19 @@ export const consoleTabs = [
     command: "stack --top",
     output: {
       frontend: ["Angular", "React", "Next.js"],
-      backend: ["NestJS", "FastAPI", "Node.js"],
-      ai_ml: ["PyTorch", "TensorFlow", "CV", "NLP"],
-      data: ["MongoDB", "PostgreSQL", "MySQL"],
+      backend: ["NestJS", "Node.js", "FastAPI"],
+      data: ["MongoDB", "PostgreSQL", "Redis"],
+      ai_ml: ["Python", "Deep learning", "CV", "NLP"],
     },
   },
   {
     id: "shipped",
     command: "ls ./shipped",
     output: {
+      featured_projects: 5,
       gpu_video_apis: 3,
-      pharma_activities: "100+",
-      deploy: "Linux · Uvicorn · systemd",
-      security: "Auth · RBAC · cron jobs",
+      campaign_activities: "100+",
+      pdf_pipeline: "Puppeteer · Bull · Redis",
     },
   },
   {
@@ -136,25 +136,25 @@ export const stats = [
 
 export const about = {
   paragraphs: [
-    "I work across the whole stack at GoPrime Networks and Systems in Mumbai. Day to day that means Angular, React and Next.js interfaces, NestJS and Node.js APIs with authentication and role-based access, and data in MongoDB, PostgreSQL and MySQL.",
-    "On the Python side I build FastAPI services — including GPU-backed video processing APIs for green-screen replacement, split-screen generation and video concatenation, deployed on Linux with Uvicorn and systemd.",
-    "My M.Sc. and B.Sc. in Computer Science gave me a grounding in AI/ML. I explored deep learning, computer vision and NLP, and built academic projects such as an experimental face-swapping model and a customer churn predictor.",
+    "I'm a Full Stack Developer at GoPrime Networks and Systems in Mumbai, where I've spent about three years taking web applications from interface to deployment — for pharma marketing campaigns and for clients such as Yokohama ATG.",
+    "My strongest ground is the backend: REST APIs with JWT authentication, role-based access and scheduled jobs, background processing with Redis and Bull Queue, and services run with Docker, PM2, systemd and GitLab CI/CD. On the frontend I build responsive Angular, React and Next.js interfaces, including configurable branding and admin panels.",
+    "My M.Sc. in Computer Science focused on AI/ML — deep learning, computer vision and NLP — backed by NPTEL and ExcelR certifications. Day to day I use AI-assisted tools such as GitHub Copilot and Cline, and I'm keen to bring more machine learning into the products I build.",
   ],
   focus: [
     {
       title: "Full-stack engineering",
       icon: LuLayers,
-      text: "Responsive Angular, React and Next.js apps wired to well-structured APIs.",
+      text: "Angular, React and Next.js frontends wired to well-structured REST APIs.",
     },
     {
       title: "Backend & APIs",
       icon: LuServer,
-      text: "NestJS, Node.js and FastAPI services with auth, RBAC and scheduled jobs.",
+      text: "NestJS, Node.js and FastAPI services with auth, RBAC, queues and scheduled jobs.",
     },
     {
       title: "AI & machine learning",
       icon: LuBrain,
-      text: "Deep learning, computer vision and NLP with Python, TensorFlow and PyTorch.",
+      text: "Deep learning, computer vision and NLP from my M.Sc. and certifications.",
     },
   ],
 };
@@ -181,12 +181,14 @@ export const skillGroups = [
     title: "Backend & APIs",
     icon: LuServer,
     skills: [
-      { name: "FastAPI", icon: SiFastapi },
       { name: "Node.js", icon: SiNodedotjs },
       { name: "NestJS", icon: SiNestjs },
+      { name: "FastAPI", icon: SiFastapi },
       { name: "Express", icon: SiExpress },
       { name: "REST APIs" },
-      { name: "Auth & RBAC" },
+      { name: "JWT · RBAC" },
+      { name: "Bull Queue" },
+      { name: "Puppeteer", icon: SiPuppeteer },
     ],
   },
   {
@@ -211,6 +213,7 @@ export const skillGroups = [
       { name: "MongoDB", icon: SiMongodb },
       { name: "PostgreSQL", icon: SiPostgresql },
       { name: "MySQL", icon: SiMysql },
+      { name: "Redis", icon: SiRedis },
       { name: "MinIO", icon: SiMinio },
     ],
   },
@@ -220,13 +223,14 @@ export const skillGroups = [
     icon: LuWrench,
     skills: [
       { name: "Docker", icon: SiDocker },
-      { name: "GitLab", icon: SiGitlab },
-      { name: "CI/CD" },
-      { name: "Git", icon: SiGit },
+      { name: "GitLab CI/CD", icon: SiGitlab },
+      { name: "PM2", icon: SiPm2 },
       { name: "Linux · systemd", icon: SiLinux },
+      { name: "Git", icon: SiGit },
       { name: "SonarQube", icon: SiSonarqubeserver },
       { name: "JIRA", icon: SiJira },
       { name: "GitHub Copilot", icon: SiGithubcopilot },
+      { name: "Cline" },
     ],
   },
 ];
@@ -240,61 +244,104 @@ export const timeline = [
     org: "GoPrime Networks and Systems Pvt. Ltd.",
     location: "Mumbai, India",
     summary:
-      "Building web applications and backend services for pharma marketing — frontend, APIs, databases and deployment.",
+      "Full-stack development of pharma marketing platforms and client products — frontend, REST APIs, databases, background jobs and deployment.",
     groups: [
       {
-        heading: "Full-stack delivery",
+        heading: "Frontend & full stack",
         points: [
           "Delivered functionality across 100+ pharma marketing activities using Angular, NestJS and MongoDB.",
-          "Built responsive interfaces in Angular, React and Next.js — API integration, reusable components, dynamic branding, forms and admin panels.",
+          "Developed responsive Angular, React and Next.js interfaces — API integration, reusable components, dynamic branding, forms and admin panels.",
+          "Worked on Prime Pixels, a multi-tenant campaign platform, and Cadthaon, an Angular webinar platform with live polls, comments and watch-duration tracking.",
         ],
       },
       {
-        heading: "Backend & security",
+        heading: "Backend & architecture",
         points: [
-          "Built REST APIs with Node.js and NestJS, implementing authentication, authorization, role-based access and cron jobs.",
-          "Migrated Node.js boilerplate to NestJS, improving structure and addressing security and vulnerability concerns.",
-          "Integrated MongoDB, PostgreSQL and MySQL for data persistence and backend integrations.",
+          "Built REST APIs with Node.js and NestJS, implementing authentication, authorization, role-based access and scheduled jobs.",
+          "Migrated Node.js boilerplate to NestJS, organising the architecture and addressing security and vulnerability concerns.",
+          "On the Yokohama ATG catalogue platform: PDF generation with Puppeteer in Bull Queue jobs, and leader election to prevent duplicate cron runs across PM2 instances.",
         ],
       },
       {
-        heading: "Python & AI services",
+        heading: "Services & delivery",
         points: [
-          "Developed 3 GPU-backed video processing APIs with Python and FastAPI for green-screen background replacement, split-screen generation and video concatenation.",
-          "Deployed the FastAPI services on Linux with Uvicorn and systemd — automatic restarts and log monitoring.",
+          "Developed 3 GPU-backed video processing APIs with Python and FastAPI, and a NestJS image generation microservice for branded campaign posters.",
+          "Deployed FastAPI services on Linux with Uvicorn and systemd — automatic restarts and log monitoring.",
+          "Worked with GitLab CI/CD, Docker, JIRA and SonarQube, using GitHub Copilot and Cline for AI-assisted development.",
         ],
       },
     ],
-    stack: ["Angular", "React", "Next.js", "NestJS", "FastAPI", "MongoDB", "PostgreSQL", "Docker", "GitLab CI/CD"],
+    stack: ["Angular", "React", "Next.js", "NestJS", "Node.js", "FastAPI", "MongoDB", "PostgreSQL", "Redis", "Docker", "GitLab CI/CD"],
   },
   {
     kind: "Academic",
     period: "2022 — 2024",
     title: "M.Sc. Computer Science — AI/ML focus",
     org: "University of Mumbai",
-    summary:
-      "Explored deep learning, AI/ML and computer vision through coursework and self-directed projects.",
+    summary: "Studied deep learning, computer vision and NLP, graduating with a CGPA of 9.33.",
     groups: [
       {
         points: [
-          "Built an experimental face-swapping model using InsightFace and the inswapper model.",
-          "Developed a customer churn prediction model — preprocessing, feature analysis, training and evaluation.",
-          "Completed NPTEL Data Science for Engineers (Elite) and an ExcelR programme on Deep Learning for NLP & Computer Vision.",
+          "NPTEL Data Science for Engineers (IIT Madras) — Elite certification.",
+          "ExcelR programmes in Deep Learning for NLP & Computer Vision and in ChatGPT & Artificial Intelligence.",
         ],
       },
     ],
-    stack: ["Python", "Deep Learning", "Computer Vision", "NLP", "InsightFace"],
+    stack: ["Python", "Deep Learning", "Computer Vision", "NLP"],
   },
 ];
 
 /**
- * Projects. `type`: Professional | Personal | Academic.
- * `tags` drive the filter tabs. `repo` is the GitHub link, when public.
+ * "Things I've shipped": substantial professional work only.
+ * `org` names the employer; `flow` drives the architecture strip.
  */
 export const featuredProjects = [
   {
+    title: "Yokohama ATG — Tyre Catalogue Automation Platform",
+    type: "Professional",
+    org: "GoPrime Networks",
+    icon: LuFileStack,
+    description:
+      "Catalogue automation for Yokohama ATG's Alliance, Galaxy and Primex tyre brands. Admins manage tyre data and generate PDF catalogues, flyers and brochures, rendered with Puppeteer and Chromium in Redis-backed Bull Queue jobs. Secured with JWT and role-based access; leader election keeps cron jobs from running twice across PM2 instances.",
+    stack: ["Angular 20", "NestJS 11", "PostgreSQL", "MongoDB", "Redis", "Bull Queue", "Puppeteer", "Docker", "PM2", "GitLab CI/CD"],
+    flow: ["Angular admin", "NestJS API", "Bull · Redis", "Puppeteer PDF"],
+    highlights: [
+      { value: "PDF", label: "catalogues, flyers & brochures" },
+      { value: "PM2", label: "leader election, no duplicate crons" },
+    ],
+  },
+  {
+    title: "Prime Pixels — Multi-tenant Campaign Platform",
+    type: "Professional",
+    org: "GoPrime Networks",
+    icon: LuPalette,
+    description:
+      "A reusable platform for building and managing pharmaceutical marketing campaigns, so each campaign no longer starts from scratch. Supports multiple clients, with branding, themes and campaign settings configured per client through an admin panel.",
+    stack: ["Angular", "NestJS", "MongoDB"],
+    flow: ["Angular admin", "NestJS API", "MongoDB", "Branded campaign"],
+    highlights: [
+      { value: "Multi-tenant", label: "per-client branding & themes" },
+      { value: "Reusable", label: "configured, not rebuilt, per campaign" },
+    ],
+  },
+  {
+    title: "Image Generation Microservice",
+    type: "Professional",
+    org: "GoPrime Networks",
+    icon: LuImage,
+    description:
+      "A NestJS microservice that generates branded promotional posters for pharmaceutical marketing campaigns, used across 100+ campaign activities.",
+    stack: ["NestJS", "Node.js", "Image processing"],
+    flow: ["NestJS service", "Image processing", "Branded poster"],
+    highlights: [
+      { value: "100+", label: "campaign activities" },
+      { value: "NestJS", label: "standalone microservice" },
+    ],
+  },
+  {
     title: "Video Processing Microservice",
     type: "Professional",
+    org: "GoPrime Networks",
     icon: LuVideo,
     description:
       "Three GPU-backed FastAPI endpoints for green-screen background replacement, split-screen video generation and video concatenation. Runs on Linux under Uvicorn and systemd with automatic restarts and log monitoring.",
@@ -306,85 +353,19 @@ export const featuredProjects = [
     ],
   },
   {
-    title: "Pharma Marketing Activities Platform",
+    title: "Cadthaon — Webinar Platform",
     type: "Professional",
-    icon: LuWorkflow,
+    org: "GoPrime Networks",
+    icon: LuPresentation,
     description:
-      "Frontend workflows, backend services and data integration across 100+ pharma marketing activities — with authentication, role-based access, scheduled jobs, dynamic branding and admin interfaces.",
-    stack: ["Angular", "NestJS", "MongoDB", "REST APIs"],
-    flow: ["Angular UI", "NestJS API", "Auth · RBAC", "MongoDB"],
+      "Angular-based webinar platform with live polls, live comments and watch-duration tracking, backed by Node.js REST APIs.",
+    stack: ["Angular", "Node.js", "REST APIs"],
+    flow: ["Angular UI", "REST APIs", "Node.js", "Polls · comments"],
     highlights: [
-      { value: "100+", label: "marketing activities delivered" },
-      { value: "RBAC", label: "auth, roles & scheduled jobs" },
+      { value: "Live", label: "polls & comments" },
+      { value: "Watch time", label: "watch-duration tracking" },
     ],
   },
-];
-
-export const projects = [
-  {
-    title: "Face Swapping Model",
-    type: "Academic",
-    tags: ["ai"],
-    icon: LuScanFace,
-    description:
-      "An experimental computer-vision project exploring face detection, analysis and identity swapping with InsightFace and the inswapper model. Built while studying deep learning — a learning exercise, not a production system.",
-    stack: ["Python", "InsightFace", "inswapper", "Computer Vision"],
-  },
-  {
-    title: "PDF Analysis Chatbot",
-    type: "Personal",
-    tags: ["ai"],
-    icon: LuBot,
-    description:
-      "AI-powered chatbot that answers natural-language questions about uploaded PDF documents with contextual responses drawn from their content.",
-    stack: ["Python", "AI", "NLP"],
-  },
-  {
-    title: "Customer Churn Prediction",
-    type: "Academic",
-    tags: ["ai"],
-    icon: LuChartLine,
-    description:
-      "Predicts telecom customer churn from demographics, service usage and account features — EDA, preprocessing, Random Forest training and evaluation, served through a Flask web form.",
-    stack: ["Python", "Pandas", "scikit-learn", "Flask"],
-    repo: "https://github.com/AkhilGangan/ML_PROJECT_CHURN_PREDICTION",
-  },
-  {
-    title: "E-Commerce Platform",
-    type: "Personal",
-    tags: ["fullstack"],
-    icon: LuShoppingCart,
-    description:
-      "Flipkart-style MERN store with product listing and detail pages, sign-up and login, Redux Thunk state management and a Paytm payment-gateway integration.",
-    stack: ["React", "Redux", "Material UI", "Express", "MongoDB"],
-    repo: "https://github.com/AkhilGangan/MERN_Stack_Projects/tree/main/ECommerce-Website",
-  },
-  {
-    title: "File Sharing App",
-    type: "Personal",
-    tags: ["fullstack"],
-    icon: LuShare2,
-    description:
-      "Upload a file and get a shareable download link. Multer handles uploads on an Express REST API, with file metadata stored in MongoDB.",
-    stack: ["React", "Node.js", "Express", "Multer", "MongoDB"],
-    repo: "https://github.com/AkhilGangan/MERN_Stack_Projects/tree/main/FILE%20SHARING%20APP",
-  },
-  {
-    title: "Todo Management Dashboard",
-    type: "Personal",
-    tags: ["fullstack"],
-    icon: LuListTodo,
-    description:
-      "React + Vite app with full CRUD against a REST API, summary cards, debounced search, client-side pagination, and loading and error states with retry.",
-    stack: ["React", "Vite", "Axios", "REST API"],
-    repo: "https://github.com/AkhilGangan/evolution-todo-assessment",
-  },
-];
-
-export const projectFilters = [
-  { id: "all", label: "All" },
-  { id: "ai", label: "AI & ML" },
-  { id: "fullstack", label: "Full Stack" },
 ];
 
 export const education = [
