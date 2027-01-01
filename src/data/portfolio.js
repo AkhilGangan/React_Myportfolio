@@ -251,7 +251,7 @@ export const timeline = [
         points: [
           "Delivered functionality across 100+ pharma marketing activities using Angular, NestJS and MongoDB.",
           "Developed responsive Angular, React and Next.js interfaces — API integration, reusable components, dynamic branding, forms and admin panels.",
-          "Worked on Prime Pixels, a multi-tenant campaign platform, and Cadthaon, an Angular webinar platform with live polls, comments and watch-duration tracking.",
+          "Contributed to Prime Pixels, a reusable multi-tenant campaign platform, and worked on Cadthaon, an Angular webinar platform with live polls, comments and watch-duration tracking.",
         ],
       },
       {
@@ -259,7 +259,7 @@ export const timeline = [
         points: [
           "Built REST APIs with Node.js and NestJS, implementing authentication, authorization, role-based access and scheduled jobs.",
           "Migrated Node.js boilerplate to NestJS, organising the architecture and addressing security and vulnerability concerns.",
-          "On the Yokohama ATG catalogue platform: PDF generation with Puppeteer in Bull Queue jobs, and leader election to prevent duplicate cron runs across PM2 instances.",
+          "Contributed backend functionality to the Yokohama ATG catalogue platform, including PDF generation with Puppeteer in Bull Queue jobs and leader election to prevent duplicate cron runs across PM2 instances.",
         ],
       },
       {
@@ -302,7 +302,7 @@ export const featuredProjects = [
     org: "GoPrime Networks",
     icon: LuFileStack,
     description:
-      "Catalogue automation for Yokohama ATG's Alliance, Galaxy and Primex tyre brands. Admins manage tyre data and generate PDF catalogues, flyers and brochures, rendered with Puppeteer and Chromium in Redis-backed Bull Queue jobs. Secured with JWT and role-based access; leader election keeps cron jobs from running twice across PM2 instances.",
+      "Contributed to catalogue automation for Yokohama ATG's Alliance, Galaxy and Primex tyre brands, particularly backend functionality and PDF processing. Admins manage tyre data and generate PDF catalogues, flyers and brochures, rendered with Puppeteer and Chromium in Redis-backed Bull Queue jobs. Secured with JWT and role-based access; leader election keeps cron jobs from running twice across PM2 instances.",
     stack: ["Angular 20", "NestJS 11", "PostgreSQL", "MongoDB", "Redis", "Bull Queue", "Puppeteer", "Docker", "PM2", "GitLab CI/CD"],
     flow: ["Angular admin", "NestJS API", "Bull · Redis", "Puppeteer PDF"],
     highlights: [
@@ -316,7 +316,7 @@ export const featuredProjects = [
     org: "GoPrime Networks",
     icon: LuPalette,
     description:
-      "A reusable platform for building and managing pharmaceutical marketing campaigns, so each campaign no longer starts from scratch. Supports multiple clients, with branding, themes and campaign settings configured per client through an admin panel.",
+      "Contributed to developing a reusable platform for building and managing pharmaceutical marketing campaigns, so each campaign no longer starts from scratch. Supports multiple clients, with branding, themes and campaign settings configured per client through an admin panel.",
     stack: ["Angular", "NestJS", "MongoDB"],
     flow: ["Angular admin", "NestJS API", "MongoDB", "Branded campaign"],
     highlights: [
@@ -330,7 +330,7 @@ export const featuredProjects = [
     org: "GoPrime Networks",
     icon: LuImage,
     description:
-      "A NestJS microservice that generates branded promotional posters for pharmaceutical marketing campaigns, used across 100+ campaign activities.",
+      "Developed a NestJS microservice that generates branded promotional posters for pharmaceutical marketing campaigns, used across 100+ campaign activities.",
     stack: ["NestJS", "Node.js", "Image processing"],
     flow: ["NestJS service", "Image processing", "Branded poster"],
     highlights: [
@@ -344,7 +344,7 @@ export const featuredProjects = [
     org: "GoPrime Networks",
     icon: LuVideo,
     description:
-      "Three GPU-backed FastAPI endpoints for green-screen background replacement, split-screen video generation and video concatenation. Runs on Linux under Uvicorn and systemd with automatic restarts and log monitoring.",
+      "Developed three GPU-backed FastAPI video processing APIs for green-screen background replacement, split-screen video generation and video concatenation. The service runs on Linux under Uvicorn and systemd with automatic restarts and log monitoring.",
     stack: ["Python", "FastAPI", "GPU", "Uvicorn", "systemd", "Linux"],
     flow: ["Video in", "FastAPI", "GPU pipeline", "Video out"],
     highlights: [
@@ -358,7 +358,7 @@ export const featuredProjects = [
     org: "GoPrime Networks",
     icon: LuPresentation,
     description:
-      "Angular-based webinar platform with live polls, live comments and watch-duration tracking, backed by Node.js REST APIs.",
+      "Worked on developing an Angular-based webinar platform and its features, including live polls, live comments and watch-duration tracking, backed by Node.js REST APIs.",
     stack: ["Angular", "Node.js", "REST APIs"],
     flow: ["Angular UI", "REST APIs", "Node.js", "Polls · comments"],
     highlights: [

@@ -118,7 +118,7 @@ export default function Projects() {
       eyebrow="Selected work"
       title="Things I've"
       accent="shipped."
-      description="Production systems I've built at GoPrime Networks, each with the path a request takes through it."
+      description="Production systems I've developed or contributed to at GoPrime Networks, each with the path a request takes through it."
     >
       <div className="space-y-6">
         {featuredProjects.map((project, i) => (
