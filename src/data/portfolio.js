@@ -136,7 +136,7 @@ export const stats = [
 
 export const about = {
   paragraphs: [
-    "I'm a Full Stack Developer at GoPrime Networks and Systems in Mumbai, where I've spent about three years taking web applications from interface to deployment — for pharma marketing campaigns and for clients such as Yokohama ATG.",
+    "I'm a Full Stack Developer at GoPrime Networks and Systems in Mumbai, where I've spent about three years taking web applications from interface to deployment — for pharma marketing campaigns and for client products such as a tyre catalogue automation platform.",
     "My strongest ground is the backend: REST APIs with JWT authentication, role-based access and scheduled jobs, background processing with Redis and Bull Queue, and services run with Docker, PM2, systemd and GitLab CI/CD. On the frontend I build responsive Angular, React and Next.js interfaces, including configurable branding and admin panels.",
     "My M.Sc. in Computer Science focused on AI/ML — deep learning, computer vision and NLP — backed by NPTEL and ExcelR certifications. Day to day I use AI-assisted tools such as GitHub Copilot and Cline, and I'm keen to bring more machine learning into the products I build.",
   ],
@@ -251,7 +251,7 @@ export const timeline = [
         points: [
           "Delivered functionality across 100+ pharma marketing activities using Angular, NestJS and MongoDB.",
           "Developed responsive Angular, React and Next.js interfaces — API integration, reusable components, dynamic branding, forms and admin panels.",
-          "Contributed to Prime Pixels, a reusable multi-tenant campaign platform, and worked on Cadthaon, an Angular webinar platform with live polls, comments and watch-duration tracking.",
+          "Contributed to a reusable multi-tenant campaign platform, and worked on an Angular webinar platform with live polls, comments and watch-duration tracking.",
         ],
       },
       {
@@ -259,7 +259,7 @@ export const timeline = [
         points: [
           "Built REST APIs with Node.js and NestJS, implementing authentication, authorization, role-based access and scheduled jobs.",
           "Migrated Node.js boilerplate to NestJS, organising the architecture and addressing security and vulnerability concerns.",
-          "Contributed backend functionality to the Yokohama ATG catalogue platform, including PDF generation with Puppeteer in Bull Queue jobs and leader election to prevent duplicate cron runs across PM2 instances.",
+          "Contributed backend functionality to a tyre catalogue automation platform, including PDF generation with Puppeteer in Bull Queue jobs and leader election to prevent duplicate cron runs across PM2 instances.",
         ],
       },
       {
@@ -293,16 +293,16 @@ export const timeline = [
 
 /**
  * "Things I've shipped": substantial professional work only.
- * `org` names the employer; `flow` drives the architecture strip.
+ * Keep client and product names out of titles and descriptions.
+ * `flow` drives the architecture strip.
  */
 export const featuredProjects = [
   {
-    title: "Yokohama ATG — Tyre Catalogue Automation Platform",
+    title: "Tyre Catalogue Automation Platform",
     type: "Professional",
-    org: "GoPrime Networks",
     icon: LuFileStack,
     description:
-      "Contributed to catalogue automation for Yokohama ATG's Alliance, Galaxy and Primex tyre brands, particularly backend functionality and PDF processing. Admins manage tyre data and generate PDF catalogues, flyers and brochures, rendered with Puppeteer and Chromium in Redis-backed Bull Queue jobs. Secured with JWT and role-based access; leader election keeps cron jobs from running twice across PM2 instances.",
+      "Contributed to catalogue automation for a tyre manufacturer with multiple brands, particularly backend functionality and PDF processing. Admins manage tyre data and generate PDF catalogues, flyers and brochures, rendered with Puppeteer and Chromium in Redis-backed Bull Queue jobs. Secured with JWT and role-based access; leader election keeps cron jobs from running twice across PM2 instances.",
     stack: ["Angular 20", "NestJS 11", "PostgreSQL", "MongoDB", "Redis", "Bull Queue", "Puppeteer", "Docker", "PM2", "GitLab CI/CD"],
     flow: ["Angular admin", "NestJS API", "Bull · Redis", "Puppeteer PDF"],
     highlights: [
@@ -311,9 +311,8 @@ export const featuredProjects = [
     ],
   },
   {
-    title: "Prime Pixels — Multi-tenant Campaign Platform",
+    title: "Multi-tenant Campaign Platform",
     type: "Professional",
-    org: "GoPrime Networks",
     icon: LuPalette,
     description:
       "Contributed to developing a reusable platform for building and managing pharmaceutical marketing campaigns, so each campaign no longer starts from scratch. Supports multiple clients, with branding, themes and campaign settings configured per client through an admin panel.",
@@ -327,7 +326,6 @@ export const featuredProjects = [
   {
     title: "Image Generation Microservice",
     type: "Professional",
-    org: "GoPrime Networks",
     icon: LuImage,
     description:
       "Developed a NestJS microservice that generates branded promotional posters for pharmaceutical marketing campaigns, used across 100+ campaign activities.",
@@ -341,7 +339,6 @@ export const featuredProjects = [
   {
     title: "Video Processing Microservice",
     type: "Professional",
-    org: "GoPrime Networks",
     icon: LuVideo,
     description:
       "Developed three GPU-backed FastAPI video processing APIs for green-screen background replacement, split-screen video generation and video concatenation. The service runs on Linux under Uvicorn and systemd with automatic restarts and log monitoring.",
@@ -353,9 +350,8 @@ export const featuredProjects = [
     ],
   },
   {
-    title: "Cadthaon — Webinar Platform",
+    title: "Interactive Webinar Platform",
     type: "Professional",
-    org: "GoPrime Networks",
     icon: LuPresentation,
     description:
       "Worked on developing an Angular-based webinar platform and its features, including live polls, live comments and watch-duration tracking, backed by Node.js REST APIs.",
