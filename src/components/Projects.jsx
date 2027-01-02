@@ -11,11 +11,10 @@ const typeStyles = {
   Academic: "border border-ember-ink/50 bg-ember/10 text-ember-ink",
 };
 
-function TypeBadge({ type, org }) {
+function TypeBadge({ type }) {
   return (
     <span className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium whitespace-nowrap ${typeStyles[type]}`}>
       {type}
-      {org && ` · ${org}`}
     </span>
   );
 }
@@ -80,13 +79,13 @@ function Flow({ steps, icon: Icon, index }) {
 }
 
 function FeaturedProject({ project, index }) {
-  const { title, type, org, icon, description, stack, flow, highlights } = project;
+  const { title, type, icon, description, stack, flow, highlights } = project;
   return (
     <Reveal as="article" className="panel spotlight lift grid overflow-hidden lg:grid-cols-[1fr_1.15fr]">
       <Flow steps={flow} icon={icon} index={index} />
       <div className="flex flex-col p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <TypeBadge type={type} org={org} />
+          <TypeBadge type={type} />
           <RepoLink title={title} />
         </div>
         <h3 className="mt-5 text-2xl font-bold tracking-tight text-fg sm:text-[1.75rem]">{title}</h3>
@@ -118,7 +117,7 @@ export default function Projects() {
       eyebrow="Selected work"
       title="Things I've"
       accent="shipped."
-      description="Production systems I've developed or contributed to at GoPrime Networks, each with the path a request takes through it."
+      description="Production systems I've developed or contributed to, each with the path a request takes through it."
     >
       <div className="space-y-6">
         {featuredProjects.map((project, i) => (
